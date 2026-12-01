@@ -1,6 +1,5 @@
 /* ==========================================================
    Community Science Museum – main stylesheet
-   Bright Lab design system (from the approved Figma Style Guide)
 
    Contents
    1. Design tokens (CSS variables)
@@ -9,7 +8,9 @@
    4. Buttons and links
    5. Header and navigation
    6. Footer
-   7. Desktop styles (min-width: 1024px)
+   7. Home page sections
+   8. Tablet styles (min-width: 640px)
+   9. Desktop styles (min-width: 1024px)
    ========================================================== */
 
 
@@ -43,6 +44,21 @@
   --gutter: 1rem;       /* 16px side margins on mobile */
   --radius-button: 12px;
   --radius-card: 16px;
+  --radius-image: 24px;
+  --shadow-card: 0 1px 3px rgba(30, 34, 53, 0.06), 0 8px 24px rgba(30, 34, 53, 0.1);
+
+  /* Exhibition category colours */
+  --color-cosmology: #1f4fd8;
+  --color-evolution: #c2410c;
+  --color-biology: #b8336a;
+  --color-robotics: #1e2235;
+  --color-ecology: #0e7c66;
+
+  /* Starlight card colours */
+  --color-starlight-background: #0f1b3d;
+  --color-starlight-text: #f5f7ff;
+  --color-starlight-text-secondary: #b8c2e0;
+  --color-starlight-highlight: #ffc93c;
 }
 
 
@@ -59,7 +75,7 @@ body {
   background-color: var(--color-background);
   color: var(--color-text);
   font-family: var(--font-body);
-  font-size: 1rem;      /* 16px on mobile */
+  font-size: 1rem;
   line-height: 1.5;
 }
 
@@ -73,15 +89,15 @@ h3 {
 }
 
 h1 {
-  font-size: 2rem;      /* 32px */
+  font-size: 2rem;
 }
 
 h2 {
-  font-size: 1.625rem;  /* 26px */
+  font-size: 1.625rem;
 }
 
 h3 {
-  font-size: 1.25rem;   /* 20px */
+  font-size: 1.25rem;
 }
 
 p {
@@ -98,7 +114,6 @@ a {
   color: var(--color-primary);
 }
 
-/* Clear keyboard focus indicator on every interactive element */
 a:focus-visible,
 summary:focus-visible {
   outline: 3px solid var(--color-primary);
@@ -119,7 +134,7 @@ summary:focus-visible {
   border: 0;
 }
 
-/* "Skip to main content" link – only visible when it gets keyboard focus */
+/* "Skip to main content" link, visible only on keyboard focus */
 .skip-link {
   position: absolute;
   top: var(--space-xs);
@@ -183,6 +198,7 @@ summary:focus-visible {
 .text-link {
   display: inline-flex;
   align-items: center;
+  gap: 0.3em;
   min-height: 48px;
   padding: 0 4px;
   font-weight: 700;
@@ -220,7 +236,6 @@ summary:focus-visible {
   padding-block: var(--space-s);
 }
 
-/* Logo: yellow CSM badge + museum name */
 .logo {
   display: flex;
   align-items: center;
@@ -243,7 +258,7 @@ summary:focus-visible {
 
 .logo-name {
   font-family: var(--font-heading);
-  font-size: 1.25rem;   /* 20px */
+  font-size: 1.25rem;
   font-weight: 600;
   line-height: 1.2;
 }
@@ -264,18 +279,16 @@ summary:focus-visible {
   text-decoration: underline;
 }
 
-/* Current page in the menu */
 .nav-list a[aria-current="page"] {
   color: var(--color-primary);
   text-decoration: underline;
 }
 
-/* Desktop link list is hidden on small screens */
 .nav-desktop {
   display: none;
 }
 
-/* Mobile menu: <details> opens and closes without JavaScript */
+/* Mobile hamburger menu (<details> and <summary>) */
 .menu-button {
   display: flex;
   align-items: center;
@@ -338,7 +351,6 @@ summary:focus-visible {
   transform: rotate(-45deg);
 }
 
-/* Menu panel below the header */
 .nav-menu {
   position: absolute;
   top: 100%;
@@ -377,7 +389,7 @@ summary:focus-visible {
   margin: 0 0 var(--space-xs);
   color: var(--color-highlight);
   font-family: var(--font-heading);
-  font-size: 1.25rem;   /* 20px */
+  font-size: 1.25rem;
   font-weight: 600;
   line-height: 1.2;
 }
@@ -405,7 +417,6 @@ summary:focus-visible {
   color: var(--color-highlight);
 }
 
-/* Yellow focus ring is easier to see on the dark footer */
 .site-footer a:focus-visible {
   outline-color: var(--color-highlight);
 }
@@ -414,27 +425,252 @@ summary:focus-visible {
   margin: var(--space-l) 0 0;
   padding-top: var(--space-m);
   border-top: 1px solid rgba(255, 255, 255, 0.2);
-  font-size: 0.875rem;  /* 14px */
+  font-size: 0.875rem;
 }
 
 
-/* ---------- 7. Desktop styles (1024px and wider) ---------- */
+/* ---------- 7. Home page sections ---------- */
+
+.section-heading {
+  margin-bottom: var(--space-m);
+}
+
+.section-heading h2 {
+  margin-bottom: var(--space-xs);
+}
+
+.section-heading p {
+  margin: 0;
+  color: var(--color-text-secondary);
+}
+
+.section-action {
+  margin-top: var(--space-m);
+}
+
+/* Hero */
+.hero-grid {
+  display: grid;
+  gap: var(--space-m);
+  align-items: center;
+}
+
+.hero-text h1,
+.hero-text p {
+  margin-bottom: var(--space-m);
+}
+
+.hero-slogan {
+  color: var(--color-primary);
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.hero-intro {
+  color: var(--color-text-secondary);
+}
+
+.hero-image {
+  width: 100%;
+  border-radius: var(--radius-image);
+}
+
+/* About the Museum */
+.about-grid {
+  display: grid;
+  gap: var(--space-m);
+  align-items: start;
+}
+
+.about-text p {
+  color: var(--color-text-secondary);
+}
+
+.stat-card {
+  padding: var(--space-m);
+  border-radius: var(--radius-card);
+  background-color: var(--color-highlight);
+}
+
+.stat-card p {
+  margin: 0;
+}
+
+.stat-number {
+  font-family: var(--font-heading);
+  font-size: 2rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+/* Card grids */
+.card-grid {
+  display: grid;
+  gap: var(--space-s);
+}
+
+/* Image cards */
+.card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden; /* keeps the image inside the rounded corners */
+  border-radius: var(--radius-card);
+  background-color: var(--color-white);
+  box-shadow: var(--shadow-card);
+}
+
+.card-image {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.card-body {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  align-items: flex-start;
+  padding: var(--space-m);
+}
+
+.card-body h3 {
+  margin-bottom: var(--space-xs);
+}
+
+.card-body p {
+  color: var(--color-text-secondary);
+}
+
+/* Push the link to the bottom so links line up in a row of cards */
+.card-body .text-link {
+  margin-top: auto;
+}
+
+/* Coloured label */
+.card-body .tag {
+  margin-bottom: var(--space-s);
+  padding: 4px 12px;
+  border-radius: 999px;
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+/* Exhibition cards: coloured bar and label */
+.card-cosmology { --category-color: var(--color-cosmology); }
+.card-evolution { --category-color: var(--color-evolution); }
+.card-biology   { --category-color: var(--color-biology); }
+.card-robotics  { --category-color: var(--color-robotics); }
+.card-ecology   { --category-color: var(--color-ecology); }
+
+.card-cosmology .card-body,
+.card-evolution .card-body,
+.card-biology .card-body,
+.card-robotics .card-body,
+.card-ecology .card-body {
+  border-top: 8px solid var(--category-color);
+}
+
+.card-cosmology .tag,
+.card-evolution .tag,
+.card-biology .tag,
+.card-robotics .tag,
+.card-ecology .tag {
+  background-color: var(--category-color);
+}
+
+.card-news .tag {
+  background-color: var(--color-accent);
+  color: var(--color-text);
+}
+
+/* Starlight card (Night in the Museum) */
+.card-starlight {
+  background-color: var(--color-starlight-background);
+  box-shadow: none;
+}
+
+.card-starlight h3 {
+  color: var(--color-starlight-text);
+}
+
+.card-starlight .card-body p {
+  color: var(--color-starlight-text-secondary);
+}
+
+.card-starlight .card-body .tag {
+  background-color: var(--color-starlight-highlight);
+  color: var(--color-starlight-background);
+}
+
+.card-starlight .text-link {
+  color: var(--color-starlight-highlight);
+}
+
+.card-starlight a:focus-visible {
+  outline-color: var(--color-starlight-highlight);
+}
+
+/* Text cards */
+.info-card {
+  padding: var(--space-m);
+  border-radius: var(--radius-card);
+  background-color: var(--color-white);
+}
+
+.info-card h3 {
+  margin-bottom: var(--space-xs);
+}
+
+.info-card p {
+  margin: 0;
+  color: var(--color-text-secondary);
+}
+
+.info-card-shadow {
+  box-shadow: var(--shadow-card);
+}
+
+/* Yellow section (Explore and Learn) */
+.section-yellow {
+  background-color: var(--color-highlight);
+}
+
+.section-yellow .section-heading p {
+  color: var(--color-text);
+}
+
+
+/* ---------- 8. Tablet styles (640px and wider) ---------- */
+
+@media (min-width: 40em) {
+  .card-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-m);
+  }
+}
+
+
+/* ---------- 9. Desktop styles (1024px and wider) ---------- */
 
 @media (min-width: 64em) {
   body {
-    font-size: 1.125rem;  /* 18px */
+    font-size: 1.125rem;
   }
 
   h1 {
-    font-size: 3rem;      /* 48px */
+    font-size: 3rem;
   }
 
   h2 {
-    font-size: 2.25rem;   /* 36px */
+    font-size: 2.25rem;
   }
 
   h3 {
-    font-size: 1.5rem;    /* 24px */
+    font-size: 1.5rem;
   }
 
   .section {
@@ -450,10 +686,9 @@ summary:focus-visible {
   }
 
   .logo-name {
-    font-size: 1.5rem;    /* 24px */
+    font-size: 1.5rem;
   }
 
-  /* Show the normal link list and hide the hamburger menu */
   .nav-desktop {
     display: flex;
     gap: var(--space-l);
@@ -478,6 +713,35 @@ summary:focus-visible {
   }
 
   .footer-title {
-    font-size: 1.5rem;    /* 24px */
+    font-size: 1.5rem;
+  }
+
+  .section-heading {
+    margin-bottom: var(--space-l);
+  }
+
+  .section-action {
+    margin-top: var(--space-l);
+  }
+
+  .hero-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .hero-slogan {
+    font-size: 1.5rem;
+  }
+
+  .about-grid {
+    grid-template-columns: 2fr 1fr;
+  }
+
+  .stat-number {
+    font-size: 3rem;
+  }
+
+  .card-grid {
+    grid-template-columns: repeat(3, 1fr);
+    grid-auto-rows: 1fr; /* every row of cards gets the same height */
   }
 }

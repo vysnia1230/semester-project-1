@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Community Science Museum – Explore together</title>
+    <title>Community Science Museum - Explore together</title>
     <meta name="description" content="Interactive science museum for kids and families with over 1000 exhibits. Free entry – explore together!">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -21,7 +21,6 @@
         </a>
 
         <nav aria-label="Main">
-          <!-- Desktop: links are always visible -->
           <ul class="nav-list nav-desktop">
             <li><a href="index.html" aria-current="page">Home</a></li>
             <li><a href="exhibitions.html">Exhibitions</a></li>
@@ -30,7 +29,6 @@
             <li><a href="get-involved.html">Get Involved</a></li>
           </ul>
 
-          <!-- Mobile: hamburger menu that opens and closes without JavaScript -->
           <details class="nav-mobile">
             <summary class="menu-button">
               <span class="menu-icon" aria-hidden="true"></span>
@@ -49,39 +47,177 @@
     </header>
 
     <main id="main">
-      <section class="section">
-        <div class="container">
-          <h1>Community Science Museum</h1>
+      <section class="section hero">
+        <div class="container hero-grid">
+          <div class="hero-text">
+            <h1>Community Science Museum</h1>
+            <p class="hero-slogan">Explore together</p>
+            <p class="hero-intro">Come join us at the Community Science Museum where we’re committed to making science accessible to all.</p>
+            <a class="button" href="visit.html">Plan Your Visit</a>
+          </div>
+          <img class="hero-image" src="assets/images/museum-building-colourful.jpg" width="1176" height="800" alt="Colourful tiled museum building with the word MUSEUM across the front">
         </div>
       </section>
+
       <section class="section">
         <div class="container">
-          <h2>About the Museum</h2>
-          <!-- Content will be added in a later development task -->
+          <div class="section-heading">
+            <h2>About the Museum</h2>
+          </div>
+          <div class="about-grid">
+            <div class="about-text">
+              <p>From fire, wind, water and earth to galaxies and the building blocks of life, science explains our world. Our museum brings science to life through exhibits you can touch, try and explore together.</p>
+              <a class="text-link" href="exhibitions.html">See our exhibitions <span aria-hidden="true">→</span></a>
+            </div>
+            <div class="stat-card">
+              <p class="stat-number">1000+</p>
+              <p>exhibits, many of them interactive</p>
+            </div>
+          </div>
         </div>
       </section>
+
       <section class="section">
         <div class="container">
-          <h2>Exhibition Highlights</h2>
-          <!-- Content will be added in a later development task -->
+          <div class="section-heading">
+            <h2>Exhibition Highlights</h2>
+            <p>Five exhibition spaces to explore.</p>
+          </div>
+          <div class="card-grid">
+            <article class="card card-cosmology">
+              <img class="card-image" src="assets/images/cosmology-moon-phases.jpg" width="768" height="432" alt="The phases of a lunar eclipse in a row against a black sky" loading="lazy">
+              <div class="card-body">
+                <p class="tag">Exhibition</p>
+                <h3>Cosmology</h3>
+                <p>The night sky, stars and planets.</p>
+                <a class="text-link" href="exhibitions.html#cosmology">Learn More<span class="visually-hidden"> about Cosmology</span> <span aria-hidden="true">→</span></a>
+              </div>
+            </article>
+            <article class="card card-evolution">
+              <img class="card-image" src="assets/images/evolution-skeletons-display.jpg" width="768" height="432" alt="Human and ape skeletons side by side in a glass display case" loading="lazy">
+              <div class="card-body">
+                <p class="tag">Exhibition</p>
+                <h3>Evolution</h3>
+                <p>Meet the Woolly Mammoth and dinosaurs.</p>
+                <a class="text-link" href="exhibitions.html#evolution">Learn More<span class="visually-hidden"> about Evolution</span> <span aria-hidden="true">→</span></a>
+              </div>
+            </article>
+            <article class="card card-biology">
+              <img class="card-image" src="assets/images/biology-medicine-heart-model.jpg" width="768" height="432" alt="Anatomical model of a human heart" loading="lazy">
+              <div class="card-body">
+                <p class="tag">Exhibition</p>
+                <h3>Biology and Medicine</h3>
+                <p>From micro-organisms to the human body.</p>
+                <a class="text-link" href="exhibitions.html#biology-medicine">Learn More<span class="visually-hidden"> about Biology and Medicine</span> <span aria-hidden="true">→</span></a>
+              </div>
+            </article>
+            <article class="card card-robotics">
+              <img class="card-image" src="assets/images/robotics-ai-virtual-reality.jpg" width="768" height="432" alt="Young visitor trying a virtual reality headset" loading="lazy">
+              <div class="card-body">
+                <p class="tag">Exhibition</p>
+                <h3>Robotics and AI</h3>
+                <p>Shake hands with Rob the Robot.</p>
+                <a class="text-link" href="exhibitions.html#robotics-ai">Learn More<span class="visually-hidden"> about Robotics and AI</span> <span aria-hidden="true">→</span></a>
+              </div>
+            </article>
+            <article class="card card-ecology">
+              <img class="card-image" src="assets/images/ecology-giant-ant-exhibit.jpg" width="768" height="432" alt="Giant model ants in a nature exhibition" loading="lazy">
+              <div class="card-body">
+                <p class="tag">Exhibition</p>
+                <h3>Ecology</h3>
+                <p>Our planet and a brighter future.</p>
+                <a class="text-link" href="exhibitions.html#ecology">Learn More<span class="visually-hidden"> about Ecology</span> <span aria-hidden="true">→</span></a>
+              </div>
+            </article>
+          </div>
         </div>
       </section>
+
       <section class="section">
         <div class="container">
-          <h2>Events &amp; News</h2>
-          <!-- Content will be added in a later development task -->
+          <div class="section-heading">
+            <h2>Events &amp; News</h2>
+          </div>
+          <div class="card-grid">
+            <article class="card">
+              <img class="card-image" src="assets/images/event-aeronautics-flight-suit.jpg" width="768" height="432" alt="Pilot’s high-altitude flight suit and helmet on display" loading="lazy">
+              <div class="card-body">
+                <p class="tag">Lecture</p>
+                <h3>Visiting Professor of Aeronautics</h3>
+                <p>Prof Sheila Widnall (MIT) gives three lectures on aeronautics.</p>
+                <a class="text-link" href="coming-soon.html">Read more<span class="visually-hidden"> about the visiting professor</span> <span aria-hidden="true">→</span></a>
+              </div>
+            </article>
+            <article class="card card-starlight">
+              <img class="card-image" src="assets/images/event-night-mammoth-skeleton.jpg" width="768" height="432" alt="Woolly mammoth skeleton in a dimly lit museum hall" loading="lazy">
+              <div class="card-body">
+                <p class="tag">Event</p>
+                <h3>Night in the Museum</h3>
+                <p>A family sleepover beside dinosaurs and science displays.</p>
+                <a class="text-link" href="coming-soon.html">Book now<span class="visually-hidden"> for Night in the Museum</span> <span aria-hidden="true">→</span></a>
+              </div>
+            </article>
+            <article class="card card-news">
+              <img class="card-image" src="assets/images/event-energetica-gallery.jpg" width="768" height="432" alt="Bright exhibition hall with colourful installations" loading="lazy">
+              <div class="card-body">
+                <p class="tag">News</p>
+                <h3>Energetica Exhibition on Loan</h3>
+                <p>Installations from NEMO Science Museum, Amsterdam.</p>
+                <a class="text-link" href="coming-soon.html">Read more<span class="visually-hidden"> about the Energetica exhibition</span> <span aria-hidden="true">→</span></a>
+              </div>
+            </article>
+          </div>
         </div>
       </section>
-      <section class="section">
+
+      <section class="section section-yellow">
         <div class="container">
-          <h2>Explore and Learn</h2>
-          <!-- Content will be added in a later development task -->
+          <div class="section-heading">
+            <h2>Explore and Learn</h2>
+            <p>Learning for every age, at the museum and at school.</p>
+          </div>
+          <div class="card-grid">
+            <div class="info-card">
+              <h3>For kids</h3>
+              <p>Young Stars club every Saturday and holiday clubs.</p>
+            </div>
+            <div class="info-card">
+              <h3>For teachers</h3>
+              <p>Guided school tours and the learning laboratory.</p>
+            </div>
+            <div class="info-card">
+              <h3>For researchers</h3>
+              <p>Online records, lab space and university partners.</p>
+            </div>
+          </div>
+          <div class="section-action">
+            <a class="button" href="explore.html">Start exploring</a>
+          </div>
         </div>
       </section>
+
       <section class="section">
         <div class="container">
-          <h2>Visit Information</h2>
-          <!-- Content will be added in a later development task -->
+          <div class="section-heading">
+            <h2>Visit Information</h2>
+          </div>
+          <div class="card-grid">
+            <div class="info-card info-card-shadow">
+              <h3>Free admission</h3>
+              <p>Entry is free for everyone.</p>
+            </div>
+            <div class="info-card info-card-shadow">
+              <h3>Opening hours</h3>
+              <p>Tuesday–Sunday · Monday closed</p>
+            </div>
+            <div class="info-card info-card-shadow">
+              <h3>Guided tours</h3>
+              <p>Every hour · 70 NOK per person</p>
+            </div>
+          </div>
+          <div class="section-action">
+            <a class="text-link" href="visit.html">Visit us <span aria-hidden="true">→</span></a>
+          </div>
         </div>
       </section>
     </main>
@@ -92,7 +228,7 @@
           <p class="footer-title">Community Science Museum</p>
           <p>Explore together</p>
           <address>Museumveien 32, 0135 Oslo, Norway</address>
-          <p>Tue–Sun · Monday closed</p>
+          <p>Tue-Sun · Monday closed</p>
           <p>Free entry for all</p>
         </div>
 
