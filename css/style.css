@@ -9,8 +9,9 @@
    5. Header and navigation
    6. Footer
    7. Home page sections
-   8. Tablet styles (min-width: 640px)
-   9. Desktop styles (min-width: 1024px)
+   8. Exhibitions and Explore pages
+   9. Tablet styles (min-width: 640px)
+   10. Desktop styles (min-width: 1024px)
    ========================================================== */
 
 
@@ -213,8 +214,8 @@ summary:focus-visible {
 .jump-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 0 var(--space-m);
-  margin: 0;
+  gap: var(--space-s);
+  margin: var(--space-m) 0 0;
   padding: 0;
   list-style: none;
 }
@@ -549,7 +550,9 @@ summary:focus-visible {
 }
 
 /* Coloured label */
-.card-body .tag {
+.card-body .tag,
+.split-text .tag {
+  width: fit-content;
   margin-bottom: var(--space-s);
   padding: 4px 12px;
   border-radius: 999px;
@@ -560,11 +563,11 @@ summary:focus-visible {
 }
 
 /* Exhibition cards: coloured bar and label */
-.card-cosmology { --category-color: var(--color-cosmology); }
-.card-evolution { --category-color: var(--color-evolution); }
-.card-biology   { --category-color: var(--color-biology); }
-.card-robotics  { --category-color: var(--color-robotics); }
-.card-ecology   { --category-color: var(--color-ecology); }
+.card-cosmology, .exhibition-cosmology { --category-color: var(--color-cosmology); }
+.card-evolution, .exhibition-evolution { --category-color: var(--color-evolution); }
+.card-biology,   .exhibition-biology   { --category-color: var(--color-biology); }
+.card-robotics,  .exhibition-robotics  { --category-color: var(--color-robotics); }
+.card-ecology,   .exhibition-ecology   { --category-color: var(--color-ecology); }
 
 .card-cosmology .card-body,
 .card-evolution .card-body,
@@ -578,7 +581,8 @@ summary:focus-visible {
 .card-evolution .tag,
 .card-biology .tag,
 .card-robotics .tag,
-.card-ecology .tag {
+.card-ecology .tag,
+.split-text .tag {
   background-color: var(--category-color);
 }
 
@@ -644,17 +648,74 @@ summary:focus-visible {
 }
 
 
-/* ---------- 8. Tablet styles (640px and wider) ---------- */
+/* ---------- 8. Exhibitions and Explore pages ---------- */
+
+.intro-text {
+  max-width: 49.5rem;
+}
+
+.intro-text p {
+  margin: 0;
+  color: var(--color-text-secondary);
+}
+
+/* Photo and text: stacked on mobile, side by side on desktop */
+.split {
+  display: grid;
+  gap: var(--space-m);
+  align-items: center;
+}
+
+.split-image {
+  width: 100%;
+  aspect-ratio: 49 / 30;
+  object-fit: cover;
+  border-radius: var(--radius-image);
+}
+
+.split-text p {
+  color: var(--color-text-secondary);
+}
+
+.split-text > :last-child {
+  margin-bottom: 0;
+}
+
+.clubs {
+  display: grid;
+  gap: var(--space-s);
+  margin-block: var(--space-m);
+}
+
+/* Keeps a time range like 10:00–13:00 on one line */
+.no-wrap {
+  white-space: nowrap;
+}
+
+.button-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-m);
+  margin-top: var(--space-m);
+}
+
+
+/* ---------- 9. Tablet styles (640px and wider) ---------- */
 
 @media (min-width: 40em) {
   .card-grid {
     grid-template-columns: repeat(2, 1fr);
     gap: var(--space-m);
   }
+
+  .clubs {
+    grid-template-columns: 1fr 1fr;
+  }
 }
 
 
-/* ---------- 9. Desktop styles (1024px and wider) ---------- */
+/* ---------- 10. Desktop styles (1024px and wider) ---------- */
 
 @media (min-width: 64em) {
   body {
@@ -743,5 +804,18 @@ summary:focus-visible {
   .card-grid {
     grid-template-columns: repeat(3, 1fr);
     grid-auto-rows: 1fr; /* every row of cards gets the same height */
+  }
+
+  .split {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  /* Photo on the right */
+  .split-reverse .split-image {
+    order: 2;
+  }
+
+  .clubs {
+    gap: var(--space-m);
   }
 }
