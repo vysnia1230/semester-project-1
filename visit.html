@@ -49,36 +49,101 @@
     <main id="main">
       <section class="section">
         <div class="container">
-          <h1>Plan Your Visit</h1>
+          <div class="intro-text">
+            <h1>Plan Your Visit</h1>
+            <p>Entry is free for all. Here is everything you need to know before you come.</p>
+          </div>
         </div>
       </section>
-      <section class="section" id="location">
-        <div class="container">
-          <h2>Location</h2>
-        </div>
-      </section>
-      <section class="section" id="admission">
-        <div class="container">
-          <h2>Admission</h2>
+      <section class="section">
+        <div class="container visit-grid">
+          <div class="info-card info-card-shadow text-card" id="location">
+            <h2>Location</h2>
+            <p>The museum is located at Museumveien 32, 0135 Oslo, Norway.</p>
+          </div>
+          <div class="info-card info-card-shadow text-card" id="admission">
+            <h2>Admission</h2>
+            <p>Entrance is free for all.</p>
+            <p>Guided tours leave every hour: 70 NOK per person, including a printed guide.</p>
+            <p>Groups of 6 or more: contact us to arrange a tour.</p>
+            <a class="button" href="coming-soon.html">Book a group tour</a>
+          </div>
         </div>
       </section>
       <section class="section" id="hours">
         <div class="container">
-          <h2>Opening hours</h2>
+          <div class="section-heading">
+            <h2>Opening hours</h2>
+          </div>
+          <table class="hours-table">
+            <caption class="visually-hidden">Opening hours for each day of the week</caption>
+            <thead>
+              <tr>
+                <th scope="col">Day</th>
+                <th scope="col">Hours</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Monday</th>
+                <td>Closed</td>
+              </tr>
+              <tr>
+                <th scope="row">Tuesday</th>
+                <td>10:00–16:00</td>
+              </tr>
+              <tr>
+                <th scope="row">Wednesday</th>
+                <td>10:00–16:00</td>
+              </tr>
+              <tr>
+                <th scope="row">Thursday</th>
+                <td>10:00–16:00</td>
+              </tr>
+              <tr>
+                <th scope="row">Friday</th>
+                <td>10:00–19:00</td>
+              </tr>
+              <tr>
+                <th scope="row">Saturday</th>
+                <td>9:00–16:00</td>
+              </tr>
+              <tr>
+                <th scope="row">Sunday</th>
+                <td>9:00–13:00</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </section>
       <section class="section">
         <div class="container">
-          <h2>At the museum</h2>
-          <article id="accessibility">
-            <h3>Accessibility</h3>
-          </article>
-          <article id="cafe">
-            <h3>Food and drink</h3>
-          </article>
-          <article id="shop">
-            <h3>Shop</h3>
-          </article>
+          <div class="section-heading">
+            <h2>At the museum</h2>
+          </div>
+          <div class="card-grid">
+            <article class="card" id="accessibility">
+              <img class="card-image" src="assets/images/visit-accessibility-museum-hall.jpg" width="768" height="432" alt="Large museum hall with a whale skeleton hanging above a wide staircase" loading="lazy">
+              <div class="card-body">
+                <h3>Accessibility</h3>
+                <p>Wheelchair ramps, audio guides and braille display signs for the visually impaired.</p>
+              </div>
+            </article>
+            <article class="card" id="cafe">
+              <img class="card-image" src="assets/images/visit-cafe-museum-atrium.jpg" width="768" height="432" alt="Grand museum atrium with balconies and an elephant model on display" loading="lazy">
+              <div class="card-body">
+                <h3>Food and drink</h3>
+                <p>Our café serves light lunches, soft drinks, coffee, snacks and more.</p>
+              </div>
+            </article>
+            <article class="card" id="shop">
+              <img class="card-image" src="assets/images/visit-shop-newtons-cradle.jpg" width="768" height="432" alt="Newton’s cradle with orange balls on a wooden stand" loading="lazy">
+              <div class="card-body">
+                <h3>Shop</h3>
+                <p>Museum memorabilia, gifts and activity packs to keep exploring science at home.</p>
+              </div>
+            </article>
+          </div>
         </div>
       </section>
     </main>

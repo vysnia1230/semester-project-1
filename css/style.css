@@ -10,8 +10,9 @@
    6. Footer
    7. Home page sections
    8. Exhibitions and Explore pages
-   9. Tablet styles (min-width: 640px)
-   10. Desktop styles (min-width: 1024px)
+   9. Visit, Get Involved and Coming Soon pages
+   10. Tablet styles (min-width: 640px)
+   11. Desktop styles (min-width: 1024px)
    ========================================================== */
 
 
@@ -701,7 +702,98 @@ summary:focus-visible {
 }
 
 
-/* ---------- 9. Tablet styles (640px and wider) ---------- */
+/* ---------- 9. Visit, Get Involved and Coming Soon pages ---------- */
+
+.intro-text .lead {
+  margin-bottom: var(--space-s);
+  color: var(--color-primary);
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+/* Location and Admission cards */
+.visit-grid {
+  display: grid;
+  gap: var(--space-m);
+}
+
+/* Text card with several paragraphs and a button */
+.text-card p {
+  margin-bottom: var(--space-s);
+}
+
+.text-card > :last-child {
+  margin-bottom: 0;
+}
+
+.card-body p:last-child {
+  margin-bottom: 0;
+}
+
+/* Opening hours table */
+.hours-table {
+  width: 100%;
+  max-width: 36.75rem; /* 588px */
+  border-spacing: 0;
+  overflow: hidden; /* keeps the blue header inside the rounded corners */
+  border-radius: var(--radius-card);
+  background-color: var(--color-white);
+  box-shadow: var(--shadow-card);
+}
+
+.hours-table th,
+.hours-table td {
+  width: 50%;
+  padding: 12px var(--space-m);
+  text-align: left;
+}
+
+.hours-table thead th {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.hours-table tbody th {
+  font-weight: 400;
+}
+
+.hours-table tbody tr:not(:last-child) > * {
+  border-bottom: 1px solid var(--color-border);
+}
+
+/* Volunteer perks list */
+.perks {
+  margin-top: var(--space-m);
+}
+
+.perks h3 {
+  margin-bottom: var(--space-xs);
+}
+
+.perks ul {
+  margin: 0;
+  padding-left: 1.25rem;
+  color: var(--color-text-secondary);
+}
+
+.perks li + li {
+  margin-top: var(--space-xs);
+}
+
+/* "In the meantime" box (Coming Soon page) */
+.meantime-card {
+  max-width: 49.5rem;
+  padding: var(--space-l);
+}
+
+
+/* ---------- 10. Tablet styles (640px and wider) ---------- */
 
 @media (min-width: 40em) {
   .card-grid {
@@ -715,7 +807,7 @@ summary:focus-visible {
 }
 
 
-/* ---------- 10. Desktop styles (1024px and wider) ---------- */
+/* ---------- 11. Desktop styles (1024px and wider) ---------- */
 
 @media (min-width: 64em) {
   body {
@@ -817,5 +909,17 @@ summary:focus-visible {
 
   .clubs {
     gap: var(--space-m);
+  }
+
+  .intro-text .lead {
+    font-size: 1.5rem;
+  }
+
+  .visit-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .hours-table thead th {
+    font-size: 1.5rem;
   }
 }
