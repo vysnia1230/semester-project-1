@@ -373,6 +373,11 @@ summary:focus-visible {
   font-weight: 700;
 }
 
+/* The open menu pushes the page down, so it never covers a focused link */
+.site-header:has(.nav-mobile[open]) {
+  margin-bottom: calc(var(--space-xs) + 5 * 48px + var(--space-m));
+}
+
 
 /* ---------- 6. Footer ---------- */
 
@@ -854,6 +859,10 @@ summary:focus-visible {
 
   .nav-mobile {
     display: none;
+  }
+
+  .site-header:has(.nav-mobile[open]) {
+    margin-bottom: 0;
   }
 
   .site-footer {
